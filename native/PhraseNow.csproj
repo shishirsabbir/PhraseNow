@@ -1,0 +1,49 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>PhraseNow</AssemblyName>
+    <RootNamespace>PhraseNow</RootNamespace>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>..\.local\build\</OutputPath>
+    <IntermediateOutputPath>..\.local\obj\</IntermediateOutputPath>
+    <Optimize>true</Optimize>
+    <Deterministic>true</Deterministic>
+    <CodePage>65001</CodePage>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>PhraseNow.ico</ApplicationIcon>
+    <!-- Installed Windows runtime assemblies are also usable on a Build Tools-only PC. -->
+    <FrameworkDir64>$(SystemRoot)\Microsoft.NET\Framework64\v4.0.30319\</FrameworkDir64>
+    <FrameworkPathOverride>$(FrameworkDir64)</FrameworkPathOverride>
+    <_TargetFrameworkDirectories>$(FrameworkDir64);$(FrameworkDir64)WPF\</_TargetFrameworkDirectories>
+    <_FullFrameworkReferenceAssemblyPaths>$(_TargetFrameworkDirectories)</_FullFrameworkReferenceAssemblyPaths>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RunChecks)' == 'true'">
+    <OutputType>Exe</OutputType>
+    <AssemblyName>PhraseNow.Checks</AssemblyName>
+    <StartupObject>PhraseNow.Checks</StartupObject>
+    <IntermediateOutputPath>..\.local\checks\</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="*.xaml" Exclude="App.xaml" />
+    <Compile Include="*.cs" />
+    <Compile Include="tests\Checks.cs" Condition="'$(RunChecks)' == 'true'"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="PublishDesktop" AfterTargets="Build" Condition="'$(RunChecks)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\.." SkipUnchangedFiles="true" />
+  </Target>
+</Project>

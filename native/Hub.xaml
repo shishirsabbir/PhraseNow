@@ -1,0 +1,362 @@
+<Window x:Class="PhraseNow.Hub" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:PhraseNow"
+        Title="PhraseNow" Width="1080" Height="755" MinWidth="505" MinHeight="430"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}"
+        FontFamily="Segoe UI" FontSize="14" TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" SizeChanged="ResizeLayout" Closing="WindowClosing">
+  <Window.Resources>
+    <Style x:Key="Nav" TargetType="Button" BasedOn="{StaticResource Link}">
+      <Setter Property="Margin" Value="0,2"/>
+      <Setter Property="Foreground" Value="{DynamicResource Soft}"/>
+      <Setter Property="Padding" Value="11,12"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    </Style>
+    <Style x:Key="Row" TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Entry" Background="Transparent" Padding="14,13" CornerRadius="7" Margin="1">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Entry" Property="Background" Value="{DynamicResource Canvas}"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Entry" Property="Background" Value="{DynamicResource Tint}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Background="{DynamicResource Canvas}">
+    <Grid.ColumnDefinitions><ColumnDefinition x:Name="Rail" Width="199"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0" Padding="11,20,11,15">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="3,0,0,24">
+          <Border Background="#355CE7" Width="34" Height="34" CornerRadius="10">
+            <Path Stroke="White" StrokeThickness="2.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  Data="M 0,8 L 0,12 M 5,4 L 5,16 M 10,0 L 10,20 M 15,5 L 15,15 M 20,8 L 20,12"
+                  VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Border>
+          <TextBlock x:Name="Brand" FontWeight="SemiBold" FontSize="20" Text="PhraseNow" Margin="10,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <Border x:Name="EngineBox" Style="{StaticResource Card}" Background="{DynamicResource Canvas}" Padding="12,11" CornerRadius="9" Margin="0,0,0,12">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Ellipse x:Name="Health" Width="8" Height="8" Fill="#20AE83" Margin="0,1,8,0"/>
+                <TextBlock FontWeight="SemiBold" FontSize="13" Text="Local engine"/>
+              </StackPanel>
+              <TextBlock x:Name="Backend" Style="{StaticResource Meta}" Margin="16,4,0,0" Text="Starting…"/>
+            </StackPanel>
+          </Border>
+          <Button x:Name="SettingsNav" Style="{StaticResource Nav}" Tag="4" Click="NavClick" ToolTip="Settings">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center"/>
+              <TextBlock Text="Settings" Margin="12,0,0,0"/></StackPanel>
+          </Button>
+        </StackPanel>
+        <StackPanel x:Name="Navigation">
+          <Button Style="{StaticResource Nav}" Tag="0" Click="NavClick" ToolTip="Overview">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center"/>
+              <TextBlock Text="Overview" Margin="12,0,0,0"/>
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Nav}" Tag="1" Click="NavClick" ToolTip="History">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="&#xE81C;" FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center"/>
+              <TextBlock Text="History" Margin="12,0,0,0"/>
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Nav}" Tag="2" Click="NavClick" ToolTip="Dictionary">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="&#xE82D;" FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center"/>
+              <TextBlock Text="Dictionary" Margin="12,0,0,0"/>
+            </StackPanel>
+          </Button>
+          <Button Style="{StaticResource Nav}" Tag="3" Click="NavClick" ToolTip="Snippets">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="&#xE8C1;" FontFamily="Segoe MDL2 Assets" FontSize="17" VerticalAlignment="Center"/>
+              <TextBlock Text="Snippets" Margin="12,0,0,0"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <DockPanel x:Name="MainArea" Grid.Column="1" Margin="30,23,30,20">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+        <Button x:Name="Setup" DockPanel.Dock="Right" Content="Quick setup" Tag="4" Click="NavClick" VerticalAlignment="Center"/>
+        <Button x:Name="Export" DockPanel.Dock="Right" Content="Export text" Click="ExportHistory" VerticalAlignment="Center" Visibility="Collapsed"/>
+        <Button x:Name="Add" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Add entry" Click="AddPhrase" VerticalAlignment="Center" Visibility="Collapsed"/>
+        <StackPanel>
+          <TextBlock x:Name="PageTitle" Text="Overview" Style="{StaticResource Title}"/>
+          <TextBlock x:Name="Subtitle" Style="{StaticResource Meta}" Margin="1,3,12,0"/>
+        </StackPanel>
+      </DockPanel>
+      <Border x:Name="Alert" DockPanel.Dock="Top" Visibility="Collapsed" Style="{StaticResource Card}" Margin="0,0,0,13" Padding="12,9">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="Settings" Style="{StaticResource Link}" Tag="4" Click="NavClick"/>
+          <TextBlock x:Name="AlertText" TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+      <Grid>
+        <ScrollViewer x:Name="Overview" Style="{StaticResource PageScroll}">
+          <StackPanel>
+            <Border CornerRadius="15">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0,0.2" EndPoint="1,0.9">
+                  <GradientStop Offset="0" Color="#1C3BA8"/><GradientStop Offset=".63" Color="#345ADC"/><GradientStop Offset="1" Color="#5178F1"/>
+                </LinearGradientBrush>
+              </Border.Background>
+              <Grid>
+                <Rectangle Margin="8,9" RadiusX="10" RadiusY="10" IsHitTestVisible="False">
+                  <Rectangle.Fill>
+                    <DrawingBrush Viewport="0,0,16,16" ViewportUnits="Absolute" TileMode="Tile">
+                      <DrawingBrush.Drawing>
+                        <DrawingGroup>
+                          <GeometryDrawing Brush="Transparent" Geometry="M0,0 H16 V16 H0 Z"/>
+                          <GeometryDrawing Brush="#52C5D7FF"><GeometryDrawing.Geometry><EllipseGeometry Center="8,8" RadiusX=".95" RadiusY=".95"/></GeometryDrawing.Geometry></GeometryDrawing>
+                        </DrawingGroup>
+                      </DrawingBrush.Drawing>
+                    </DrawingBrush>
+                  </Rectangle.Fill>
+                  <Rectangle.OpacityMask>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="Transparent" Offset=".45"/><GradientStop Color="Black" Offset="1"/></LinearGradientBrush>
+                  </Rectangle.OpacityMask>
+                </Rectangle>
+                <DockPanel x:Name="Hero" Margin="26,23">
+                  <local:WaveMeter x:Name="HeroWave" DockPanel.Dock="Right" Width="202" Height="110" Margin="15,0,4,0"/>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="HeroTitle" Text="Dictate in any app" FontSize="25" FontWeight="SemiBold" Foreground="White"/>
+                    <TextBlock x:Name="Hint" Margin="0,6,0,18" TextWrapping="Wrap" LineHeight="21" Foreground="#EDF3FF"/>
+                    <WrapPanel>
+                      <Button x:Name="Record" Click="RecordClick" Foreground="#2243B0" Background="White" BorderThickness="0" Padding="16,10"
+                              ToolTip="Dictate here to preview and copy. Use the shortcut or floating bar to type in another app." >
+                        <StackPanel Orientation="Horizontal">
+                          <TextBlock Text="&#xE720;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                          <TextBlock x:Name="RecordText" Text="Start dictation"/>
+                        </StackPanel>
+                      </Button>
+                      <StackPanel x:Name="KeyCaps" Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    </WrapPanel>
+                  </StackPanel>
+                </DockPanel>
+              </Grid>
+            </Border>
+            <UniformGrid Rows="1" Columns="3" Margin="-6,15,-6,10">
+              <Border Style="{StaticResource Card}" Margin="6,0" Padding="14,13">
+                <StackPanel>
+                  <DockPanel>
+                    <TextBlock x:Name="Metric0" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" Text="&#xE720;" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource Meta}" Text="Dictations"/>
+                  </DockPanel>
+                  <TextBlock x:Name="Count" Text="0" Margin="0,3,0,0" FontSize="25" FontWeight="SemiBold"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="6,0" Padding="14,13">
+                <StackPanel>
+                  <DockPanel>
+                    <TextBlock x:Name="Metric1" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" Text="&#xE8E9;" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource Meta}" Text="Words"/>
+                  </DockPanel>
+                  <TextBlock x:Name="Words" Text="0" Margin="0,3,0,0" FontSize="25" FontWeight="SemiBold"/>
+                </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="6,0" Padding="14,13">
+                <StackPanel>
+                  <DockPanel>
+                    <TextBlock x:Name="Metric2" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" Text="&#xE945;" Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
+                    <TextBlock Style="{StaticResource Meta}" Text="Words / min"/>
+                  </DockPanel>
+                  <TextBlock x:Name="Pace" Text="0" Margin="0,3,0,0" FontSize="25" FontWeight="SemiBold"/>
+                </StackPanel>
+              </Border>
+            </UniformGrid>
+            <DockPanel Margin="0,8,0,8">
+              <Button DockPanel.Dock="Right" Style="{StaticResource Link}" Content="View history  →" Tag="1" Click="NavClick"/>
+              <Button x:Name="CopyLatest" DockPanel.Dock="Right" Content="Copy latest" Click="CopyLatestClick" Visibility="Collapsed"/>
+              <TextBlock Style="{StaticResource Heading}" Text="Recent dictations"/>
+            </DockPanel>
+            <Border Style="{StaticResource Card}" Padding="12,4">
+              <Grid>
+                <StackPanel x:Name="Empty" Margin="8,28" HorizontalAlignment="Center">
+                  <TextBlock x:Name="EmptyTitle" Text="Your first dictation will appear here" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+                  <TextBlock x:Name="EmptyHint" Style="{StaticResource Meta}" Text="Focus a text field, then hold your shortcut and speak." TextAlignment="Center" Margin="0,5,0,0"/>
+                </StackPanel>
+                <ItemsControl x:Name="Recent">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <DockPanel Margin="0,4">
+                        <Button DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource Glyph}" Content="&#xE8C8;" Click="CopyRecent" ToolTip="Copy text"/>
+                        <Button Style="{StaticResource Nav}" Padding="6,6" Click="OpenRecent" HorizontalContentAlignment="Stretch" FontWeight="Normal">
+                          <DockPanel>
+                            <Border DockPanel.Dock="Left" Background="{DynamicResource Tint}" CornerRadius="10" Width="34" Height="34" Margin="0,0,12,0">
+                              <TextBlock Foreground="{DynamicResource Accent}" FontSize="16" Text="&#xE8BD;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel>
+                              <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Ink}" FontSize="14"/>
+                              <TextBlock Text="{Binding Caption}" Foreground="{DynamicResource Soft}" FontSize="12" Margin="0,3,0,0"/>
+                            </StackPanel>
+                          </DockPanel>
+                        </Button>
+                      </DockPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+        <DockPanel x:Name="HistoryPage" Visibility="Collapsed">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+            <ComboBox x:Name="Range" DockPanel.Dock="Right" Width="138" Margin="10,0,0,0" SelectionChanged="FilterChanged" AutomationProperties.Name="Filter by date"/>
+            <Grid>
+              <TextBox x:Name="Search" TextChanged="FilterChanged" AutomationProperties.Name="Search dictations"/>
+              <TextBlock x:Name="SearchHint" Style="{StaticResource Meta}" Text="Search text or app" VerticalAlignment="Center" Margin="12,0" IsHitTestVisible="False"/>
+            </Grid>
+          </DockPanel>
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition x:Name="ResultColumn" Width="0.9*"/><ColumnDefinition x:Name="DetailColumn"/></Grid.ColumnDefinitions>
+            <Border x:Name="ResultsPanel" Style="{StaticResource Card}" Padding="5">
+              <Grid>
+                <ListBox x:Name="Results" ItemContainerStyle="{StaticResource Row}" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="SelectResult" MouseDoubleClick="ViewResult">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <StackPanel>
+                        <TextBlock Text="{Binding DateGroup}" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="12"/>
+                        <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" Margin="0,4"/>
+                        <TextBlock Text="{Binding Caption}" Style="{StaticResource Meta}"/>
+                      </StackPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="NoResults" Text="No matching dictations" Style="{StaticResource Meta}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <Border x:Name="Detail" Grid.Column="1" Margin="14,0,0,0" Style="{StaticResource Card}">
+              <DockPanel>
+                <Button x:Name="Back" DockPanel.Dock="Top" HorizontalAlignment="Left" Style="{StaticResource Link}" Content="←  All results" Click="BackToResults" Margin="-10,-6,0,8"/>
+                <TextBlock x:Name="DetailDate" DockPanel.Dock="Top" Style="{StaticResource Heading}"/>
+                <TextBlock x:Name="Caption" DockPanel.Dock="Top" Style="{StaticResource Meta}" Margin="0,5,0,14"/>
+                <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                  <Button Content="Copy text" Click="CopyDetail" Style="{StaticResource Primary}"/>
+                  <Button x:Name="Listen" Content="Play audio" Click="Play" Margin="7,0,0,0"/>
+                  <Button Content="Delete" Click="Delete" Style="{StaticResource Link}" Foreground="{DynamicResource Danger}"/>
+                </WrapPanel>
+                <TextBox x:Name="Transcript" Background="Transparent" BorderThickness="0" Padding="0" FontSize="16" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+              </DockPanel>
+            </Border>
+          </Grid>
+        </DockPanel>
+        <DockPanel x:Name="Library" Visibility="Collapsed">
+          <Border x:Name="Editor" DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,14" Visibility="Collapsed">
+            <StackPanel>
+              <TextBlock Text="When I say" Style="{StaticResource Meta}"/>
+              <TextBox x:Name="Spoken" Margin="0,4,0,10" MaxLength="120"/>
+              <TextBlock Text="Write this" Style="{StaticResource Meta}"/>
+              <TextBox x:Name="Written" Margin="0,4,0,12" TextWrapping="Wrap" MaxHeight="80" MaxLength="4000" VerticalScrollBarVisibility="Auto"/>
+              <StackPanel Orientation="Horizontal">
+                <Button Content="Save" Style="{StaticResource Primary}" Click="SavePhrase"/>
+                <Button Content="Cancel" Style="{StaticResource Link}" Click="CloseEditor"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Padding="10">
+            <Grid>
+              <TextBlock x:Name="LibraryHint" Style="{StaticResource Meta}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="15"/>
+              <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="Phrases">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <DockPanel Margin="6,10">
+                        <Button DockPanel.Dock="Right" Content="&#xE74D;" Style="{StaticResource Glyph}" ToolTip="Delete" Click="RemovePhrase" VerticalAlignment="Center"/>
+                        <Button DockPanel.Dock="Right" Content="&#xE70F;" Style="{StaticResource Glyph}" ToolTip="Edit" Click="EditPhrase" VerticalAlignment="Center"/>
+                        <StackPanel Margin="0,0,10,0">
+                          <TextBlock Text="{Binding Spoken}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                          <TextBlock Text="{Binding Written}" Style="{StaticResource Meta}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                      </DockPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </DockPanel>
+        <!-- Rounding every stacked row independently can clip the final edge of a card at 125%.
+             Let the control outlines snap to pixels after the rows have been measured. -->
+        <ScrollViewer x:Name="Configuration" Style="{StaticResource PageScroll}" UseLayoutRounding="False" Visibility="Collapsed">
+          <StackPanel>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <TextBlock Text="Dictation" Style="{StaticResource Heading}"/>
+                <DockPanel Margin="0,12,0,5">
+                  <Button x:Name="RetryKey" DockPanel.Dock="Right" Content="Retry" Click="RetryShortcut" Margin="7,0,0,0"/>
+                  <ComboBox x:Name="ShortcutMenu" DockPanel.Dock="Right" Width="184" SelectionChanged="ChangeShortcut" AutomationProperties.Name="Global shortcut"/>
+                  <TextBlock Text="Start dictation" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                </DockPanel>
+                <TextBlock x:Name="KeyInstructions" Style="{StaticResource Meta}" Margin="0,4,0,12"/>
+                <TextBlock Text="Microphone" Margin="0,2,0,7"/>
+                <DockPanel>
+                  <Button x:Name="Test" Content="Test input" DockPanel.Dock="Right" Margin="8,0,0,0" Click="TestInput"/>
+                  <ComboBox x:Name="Input" SelectionChanged="ChangeInput" DropDownOpened="RefreshInputs" AutomationProperties.Name="Microphone"/>
+                </DockPanel>
+                <ProgressBar x:Name="Level" Margin="0,10,0,0" Minimum="0" Maximum="1" Height="6" Visibility="Collapsed"/>
+                <CheckBox x:Name="Launch" Content="Start in the tray when I sign in" Margin="0,17,0,3" Click="ChangeLaunch"/>
+                <CheckBox x:Name="Fast" Content="Use fast text insertion" Click="ChangeOption"/>
+                <TextBlock Style="{StaticResource Meta}" Text="Pastes once in compatible apps and restores the clipboard. Turn off to type characters individually."/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="Appearance" Margin="0,0,0,6"/>
+                <CheckBox x:Name="Dark" Content="Dark mode" Click="ChangeOption"/>
+                <CheckBox x:Name="ShowBar" Content="Show the floating bar when idle" Click="ChangeOption"/>
+                <DockPanel Margin="0,6,0,2">
+                  <ComboBox x:Name="Position" DockPanel.Dock="Right" Width="184" SelectionChanged="ChangeOption" AutomationProperties.Name="Bar position"/>
+                  <TextBlock Text="Bar position" VerticalAlignment="Center"/>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="Privacy &amp; history" Margin="0,0,0,7"/>
+                <TextBlock Style="{StaticResource Meta}" Text="Speech is processed on this PC. Copy latest keeps the last result in memory until you quit."/>
+                <CheckBox x:Name="SaveHistory" Content="Save transcripts on this PC" Click="ChangeOption"/>
+                <CheckBox x:Name="SaveAudio" Content="Keep audio with new transcripts" Click="ChangeOption"/>
+                <DockPanel Margin="0,6,0,7">
+                  <ComboBox x:Name="Keep" DockPanel.Dock="Right" Width="184" SelectionChanged="ChangeRetention" AutomationProperties.Name="Retention"/>
+                  <TextBlock Text="Keep history" VerticalAlignment="Center"/>
+                </DockPanel>
+                <Button x:Name="Clear" HorizontalAlignment="Left" Content="Clear history" Foreground="{DynamicResource Danger}" Click="ClearHistory"/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Heading}" Text="Local engine"/>
+                <TextBlock x:Name="CurrentModel" Margin="0,10,0,4" TextWrapping="Wrap"/>
+                <TextBlock x:Name="Device" Style="{StaticResource Meta}"/>
+                <TextBlock Style="{StaticResource Meta}" Margin="0,4,0,0" Text="Each dictation finishes automatically after two minutes."/>
+                <ComboBox x:Name="Models" Margin="0,12,0,8" SelectionChanged="ModelSelected" AutomationProperties.Name="English speech model"/>
+                <TextBlock x:Name="ModelInfo" Style="{StaticResource Meta}" Margin="0,0,0,6"/>
+                <WrapPanel>
+                  <Button x:Name="ApplyModel" Click="UseModel" Content="Use model" Style="{StaticResource Primary}" Margin="0,4,8,0"/>
+                  <Button x:Name="Retry" MinWidth="124" Content="Reload engine" Click="Reload" Margin="0,4,0,0"/>
+                </WrapPanel>
+                <TextBlock x:Name="Timings" Style="{StaticResource Meta}" Margin="0,10,0,0" Visibility="Collapsed"/>
+              </StackPanel>
+            </Border>
+            <DockPanel Margin="0,13,0,0">
+              <Button DockPanel.Dock="Right" Click="Quit" Content="Quit PhraseNow" Margin="10,0,0,0"/>
+              <TextBlock Style="{StaticResource Meta}" Text="Closing this window keeps PhraseNow running in the system tray." VerticalAlignment="Center"/>
+            </DockPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
+  </Grid>
+</Window>

@@ -1,0 +1,47 @@
+# Downloaded speech models, runtimes, build outputs and installers
+/.local/
+/dist/
+*.exe
+*.dll
+*.pdb
+*.bin
+*.safetensors
+*.part
+*.building
+/native/bin/
+/native/obj/
+/native/setup/bin/
+/native/setup/obj/
+
+# Python environments and caches
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Visual Studio and local development settings
+.vs/
+*.user
+*.suo
+*.rsuser
+.env
+.env.*
+!.env.example
+
+# Local user data and logs
+/WhisperDictation/
+/PhraseNow/
+settings.json
+settings.json.tmp
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Windows metadata
+Thumbs.db
+Desktop.ini

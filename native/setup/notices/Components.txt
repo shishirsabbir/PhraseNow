@@ -1,0 +1,68 @@
+PhraseNow for Windows
+
+PhraseNow's own application, installer, design preview, and project artwork
+are licensed under the MIT license in the repository's LICENSE file, also
+installed as Licenses/PhraseNow.txt. PhraseNow is an independently developed
+application using the OpenAI Whisper speech models and the libraries below.
+
+OpenAI Whisper model weights, including the whisper.cpp conversions
+https://github.com/openai/whisper
+https://huggingface.co/ggerganov/whisper.cpp/tree/98aa99a0a9db05ae2342309f5096248665f7cba3
+See Whisper.txt.
+
+whisper.cpp and ggml, build b5907
+https://github.com/ggml-org/whisper.cpp/releases/tag/b5907
+See whisper.cpp.txt. The packaged whisper-server and ggml libraries also
+contain code from the following upstream components:
+
+cpp-httplib 0.20.0 (MIT; cpp-httplib.txt)
+https://github.com/yhirose/cpp-httplib/tree/v0.20.0
+
+JSON for Modern C++ 3.11.2 (MIT; nlohmann-json.txt)
+https://github.com/nlohmann/json/tree/v3.11.2
+Abseil-derived code (Apache-2.0; Abseil-Apache-2.0.txt)
+https://github.com/abseil/abseil-cpp
+
+miniaudio (MIT No Attribution or Unlicense; miniaudio.txt)
+https://github.com/mackron/miniaudio
+
+stb_vorbis (MIT or Unlicense; stb-vorbis.txt)
+https://github.com/nothings/stb
+
+llamafile SGEMM (MIT; llamafile-sgemm.txt)
+https://github.com/Mozilla-Ocho/llamafile
+
+YaRN rotary embedding code (MIT; ggml-rope-YaRN.txt)
+https://github.com/jquesnelle/yarn
+
+English benchmark audio
+The bundled 11-second excerpt is samples/jfk.wav from whisper.cpp b5907,
+SHA-256 59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e.
+It is from John F. Kennedy's January 20, 1961 inaugural address. The full
+government recording from the John F. Kennedy Presidential Library is
+identified as public domain in the United States at:
+https://commons.wikimedia.org/wiki/File:JFK_inaugural_address.ogg
+https://github.com/ggml-org/whisper.cpp/blob/b5907/samples/jfk.wav
+
+Silero VAD
+https://github.com/snakers4/silero-vad
+https://huggingface.co/ggml-org/whisper-vad
+See Silero-VAD.txt.
+
+Microsoft Visual C++ x64 Redistributable
+Install the required runtime directly from Microsoft under its license terms.
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+
+Optional NVIDIA CUDA 12.4 runtime and cuBLAS components
+https://docs.nvidia.com/cuda/archive/12.4.0/eula/index.html
+The optional CUDA runtime files are cudart64_12.dll, cublas64_12.dll, and
+cublaslt64_12.dll, identified as CUDA Toolkit redistributables in Attachment A
+of the CUDA 12.4 license. Use them solely with PhraseNow's app-local speech
+engine in accordance with NVIDIA's license terms. Setup displays the agreement
+before installing GPU support. See CUDA.txt (offline text) and CUDA.html
+(archived agreement) for the full license and included third-party notices.
+Obtain the NVIDIA display driver separately from NVIDIA.
+
+Optional Python tools
+sounddevice is installed separately using pip under the MIT license.
+https://github.com/spatialaudio/python-sounddevice

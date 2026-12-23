@@ -1,0 +1,102 @@
+<Window x:Class="PhraseNow.Wizard" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="PhraseNow Setup"
+        Width="660" Height="706" MinWidth="460" MinHeight="370" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="14" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True"
+        Background="{DynamicResource Canvas}" Foreground="{DynamicResource Ink}" Closing="ClosingWindow" Loaded="CheckMachine">
+  <DockPanel Background="{DynamicResource Canvas}">
+    <Border DockPanel.Dock="Top" Padding="25,19">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,.25">
+          <GradientStop Color="#1C38A8" Offset="0"/>
+          <GradientStop Color="#456BF1" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+      <DockPanel TextBlock.Foreground="White">
+        <Path Stroke="White" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeThickness="3.5"
+              Data="M2,18 v6 M9,12 v18 M16,4 v34 M23,9 v24 M30,16 v10" VerticalAlignment="Center" Margin="2,0,19,0"/>
+        <StackPanel>
+          <TextBlock x:Name="Headline" Text="Set up PhraseNow" FontWeight="SemiBold" FontSize="24"/>
+          <TextBlock x:Name="Caption" Text="Offline English dictation" Margin="0,3,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="24,15">
+      <DockPanel>
+        <Button x:Name="Next" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Install PhraseNow"
+                MinWidth="124" Margin="10,0,0,0" IsEnabled="False" Click="Proceed"/>
+        <Button x:Name="Back" DockPanel.Dock="Right" Content="Cancel" Click="Dismiss"/>
+        <TextBlock x:Name="Edition" Style="{StaticResource Meta}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+      </DockPanel>
+    </Border>
+    <ScrollViewer x:Name="Page" Style="{StaticResource PageScroll}" Margin="20,0,4,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="2,18,0,18">
+        <Border x:Name="Alert" Visibility="Collapsed" Style="{StaticResource Card}" Margin="0,0,0,12" Background="#FFF1F3">
+          <StackPanel>
+            <TextBlock x:Name="Problem" TextWrapping="Wrap" Foreground="{DynamicResource Danger}"/>
+            <Button x:Name="RuntimeDownload" Content="Get Microsoft Visual C++ runtime" Visibility="Collapsed"
+                    HorizontalAlignment="Left" Margin="0,10,0,0" Click="OpenRuntimeDownload"/>
+          </StackPanel>
+        </Border>
+        <StackPanel x:Name="Options" Visibility="Collapsed">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Margin="0,0,0,7">
+                <TextBlock x:Name="Status" DockPanel.Dock="Right" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#117650"/>
+                <TextBlock Style="{StaticResource Heading}" Text="This PC"/>
+              </DockPanel>
+              <TextBlock x:Name="SystemInfo" TextWrapping="Wrap"/>
+              <TextBlock x:Name="Graphics" TextWrapping="Wrap" Margin="0,4,0,4"/>
+              <TextBlock x:Name="Audio" Style="{StaticResource Meta}"/>
+              <TextBlock x:Name="Space" Style="{StaticResource Meta}" Margin="0,3,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+            <StackPanel>
+              <TextBlock Text="English speech model" Style="{StaticResource Heading}"/>
+              <TextBlock x:Name="Advice" Style="{StaticResource Meta}" Margin="0,4,0,9"/>
+              <ComboBox x:Name="Profile" AutomationProperties.Name="Speech model" SelectionChanged="Changed"/>
+              <CheckBox x:Name="Cuda" Content="Use NVIDIA acceleration" Checked="ToggleGPU" Unchecked="ToggleGPU" Margin="0,14,0,0"/>
+              <CheckBox x:Name="Desktop" Content="Add a desktop shortcut" Margin="0,10,0,10"/>
+              <Border CornerRadius="7" Background="{DynamicResource Tint}" Padding="12,10">
+                <TextBlock x:Name="Details" TextWrapping="Wrap" FontSize="13" Foreground="#25429E"/>
+              </Border>
+            </StackPanel>
+          </Border>
+          <Button Content="View component licenses" HorizontalAlignment="Left" Margin="4,12,4,0" Click="ViewLicenses"/>
+          <Expander Header="Hardware and download details" Margin="4,12,4,0" Foreground="{DynamicResource Ink}">
+            <StackPanel Margin="4,9,0,0">
+              <TextBlock Style="{StaticResource Meta}" Text="Requires 64-bit Intel or AMD Windows 10 (1903 or later) or Windows 11, .NET Framework 4.8, and the Microsoft Visual C++ x64 Redistributable. NVIDIA acceleration is optional."/>
+              <TextBlock Style="{StaticResource Meta}" Margin="0,6,0,0" Text="Setup offers acceleration when it detects a CUDA 12 or newer driver. Balanced is recommended for capable PCs. The speech test confirms whether the GPU can load and run your model. Intel and AMD graphics use CPU mode."/>
+              <TextBlock x:Name="SourceInfo" Style="{StaticResource Meta}" Margin="0,6,0,0"/>
+              <TextBlock x:Name="PathInfo" Style="{StaticResource Meta}" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Expander>
+        </StackPanel>
+        <Border x:Name="ProgressCard" Style="{StaticResource Card}">
+          <StackPanel>
+            <TextBlock x:Name="Step" Text="Checking your PC…" Style="{StaticResource Heading}" TextWrapping="Wrap"/>
+            <ProgressBar x:Name="Bar" Height="7" IsIndeterminate="True" Foreground="{DynamicResource Accent}" Background="{DynamicResource Tint}" BorderThickness="0" Margin="0,19"/>
+            <TextBlock x:Name="Hint" Text="Looking for compatible hardware and a microphone." Style="{StaticResource Meta}"/>
+          </StackPanel>
+        </Border>
+        <StackPanel x:Name="Result" Visibility="Collapsed">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock x:Name="ResultTitle" Text="Speech test passed" Style="{StaticResource Heading}"/>
+              <TextBlock x:Name="ResultDetail" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="Help" Style="{StaticResource Card}" Margin="0,12,0,0">
+            <StackPanel>
+              <TextBlock Text="Your first dictation" Style="{StaticResource Heading}"/>
+              <TextBlock Text="Click a text field in any app. Hold Alt + W, speak, then release to insert." Margin="0,9,0,0" TextWrapping="Wrap"/>
+              <TextBlock Text="For hands-free dictation, hold Alt and tap W twice. Press Alt + W again or click the check mark to finish." Margin="0,8,0,0" TextWrapping="Wrap"/>
+              <TextBlock Text="These are the default shortcuts. Existing settings and history are preserved." Style="{StaticResource Meta}" Margin="0,8,0,8"/>
+              <Button HorizontalAlignment="Left" Content="Open microphone settings" Click="OpenSettings"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#172644">
+  <title>PhraseNow · Windows design preview</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="desktop" id="desktop">
+    <header class="preview-toolbar" aria-label="Preview controls">
+      <span class="preview-caption"><span class="preview-caption-full">Windows design preview</span><span class="preview-caption-short">Preview</span></span>
+      <div class="preview-modes" aria-label="Window size">
+        <button type="button" data-mode="compact" aria-pressed="false">Compact</button>
+        <button type="button" data-mode="windowed" aria-pressed="true">Windowed</button>
+        <button type="button" data-mode="maximized" aria-pressed="false">Maximized</button>
+        <button type="button" data-mode="fullscreen" aria-pressed="false">Full screen</button>
+      </div>
+    </header>
+
+    <div class="app-window" id="app-window" aria-label="PhraseNow desktop window">
+      <header class="titlebar">
+        <div class="wordmark"><span class="app-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>PhraseNow</span></div>
+        <div class="window-controls" id="window-controls" aria-label="Window controls"></div>
+      </header>
+      <div class="workspace">
+        <aside class="sidebar" aria-label="PhraseNow navigation">
+          <nav id="navigation" class="navigation"></nav>
+          <div class="sidebar-footer" id="sidebar-footer"></div>
+        </aside>
+        <main id="main" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="dock" id="dock" aria-label="Floating dictation bar"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="visually-hidden" id="announce" role="status" aria-live="polite"></div>
+</body>
+</html>
